@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+set -e
+
+DIR="$(cd "$(dirname "$0")/gradle" && pwd)"
+if [ ! -d "$DIR/wrapper" ]; then
+  echo "Gradle wrapper not found. Please run 'gradle wrapper' first."
+  exit 1
+fi
+
+exec "$DIR/wrapper/gradle-wrapper.jar" "$@"

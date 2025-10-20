@@ -1,0 +1,14 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+modId="escudo"
+version="1.0.0"
+displayName="Escudo Mod"
+description="A Minecraft Forge mod that allows players to spawn a shield based on their look direction."
+authors="YourName"
+credits="YourCredits"
+logo="assets/escudo/logo.png"
+license="All Rights Reserved"
+issueTrackerURL="https://github.com/yourusername/escudo/issues"
+dependencies=[
+    "forge@[36.0.0,)"
+]

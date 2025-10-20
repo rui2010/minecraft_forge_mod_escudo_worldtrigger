@@ -1,0 +1,55 @@
+plugins {
+    id 'java'
+    id 'maven-publish'
+}
+
+group 'com.example.escudo'
+version '1.0.0'
+
+sourceCompatibility = '17'
+targetCompatibility = '17'
+
+repositories {
+    mavenCentral()
+    maven { url 'https://files.minecraftforge.net/maven' }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.2-45.0.0' // Replace with the appropriate version
+    // Add other dependencies here
+}
+
+java {
+    withJavadocJar()
+    withSourcesJar()
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            pom {
+                name = 'Escudo Mod'
+                description = 'A Minecraft Forge mod for creating shields.'
+                url = 'https://example.com/escudo-mod' // Replace with your mod's URL
+                licenses {
+                    license {
+                        name = 'MIT License'
+                        url = 'https://opensource.org/licenses/MIT'
+                    }
+                }
+                developers {
+                    developer {
+                        id = 'your_id' // Replace with your ID
+                        name = 'Your Name' // Replace with your name
+                        email = 'your_email@example.com' // Replace with your email
+                    }
+                }
+            }
+        }
+    }
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
