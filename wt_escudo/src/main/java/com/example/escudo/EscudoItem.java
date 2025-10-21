@@ -18,24 +18,26 @@ public class EscudoItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
 
-        // サーバー側で状態を切り替え、プレイヤーにメッセージを送る
         if (!level.isClientSide) {
-            CompoundTag persistent = player.getPersistentData();
-            boolean active = persistent.getBoolean("wt_shield_active");
-            persistent.putBoolean("wt_shield_active", !active);
-
+            boolean active = player.getPersistentData().getBoolean("wt_shield_active");
+            player.getPersistentData().putBoolean("wt_shield_active", !active);
             String msg = !active ? "WT Escudo: シールドを有効化しました" : "WT Escudo: シールドを無効化しました";
-            player.sendMessage(Component.literal(msg), player.getUUID());
-        } else {
-            // クライアント側では簡易ログ（デバッグ用）
-            player.displayClientMessage(Component.literal("[wt_escudo] use (client)"), true);
+            player.sendSystemMessage(Component.literal(msg));
         }
 
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
+    @Override
+    public boolean onDroppedByPlayer(ItemStack stack, Player player) {
+        Level level = player.level();
+        if (level.isClientSide) return true;
 
-    // ヘルパー：現在のシールド状態を取得（サーバー/クライアント双方で使える）
-    public static boolean isShieldActive(Player player) {
-        return player.getPersistentData().getBoolean("wt_shield_active");
+        // 立ち・しゃがみ問わず、盾サイズを順番に切り替え
+        int size = player.getPersistentData().getInt("wt_shield_size");
+        size = (size % 4) + 1; // 1→2→3→4→1...
+        player.getPersistentData().putInt("wt_shield_size", size);
+        String msg = "WT Escudo: 盾サイズを切り替えました（" + size + ")";
+        player.sendSystemMessage(Component.literal(msg));
+        return true;
     }
 }
