@@ -1,13 +1,17 @@
 package com.example.escudo;
 
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraft.client.KeyMapping;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import org.lwjgl.glfw.GLFW;
 
 public class ClientSetup {
-    public static void register() {
-        // Key bindings and client-only registrations
-        KeyInputHandler.register();
+    public static KeyMapping escudoKey;
+    public static KeyMapping escudoSizeKey;
+
+    public static void init(RegisterKeyMappingsEvent event) {
+        escudoKey = new KeyMapping("key.escudo.activate", GLFW.GLFW_KEY_R, "key.categories.escudo");
+        escudoSizeKey = new KeyMapping("key.escudo.size", GLFW.GLFW_KEY_V, "key.categories.escudo");
+        event.register(escudoKey);
+        event.register(escudoSizeKey);
     }
 }
